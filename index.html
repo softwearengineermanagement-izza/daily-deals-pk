@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Daily Deals PK — Roz ki Best Daraz Deals, Flash Sale aur Discounts</title>
+<meta name="description" content="Daily Deals PK par roz Daraz Pakistan ki best deals: flash sale, beauty, fashion aur home kitchen products asal prices, discounts aur ratings ke saath. Har product Daraz par khareeda jata hai.">
+<meta name="keywords" content="daraz deals, daraz flash sale, daily deals pakistan, daraz products price in pakistan, beauty deals daraz, kitchen gadgets daraz">
+<meta name="theme-color" content="#f57224">
+<meta property="og:title" content="Daily Deals PK — Roz ki Best Daraz Deals">
+<meta property="og:description" content="Roz ki best Daraz deals aik hi jagah: prices, discounts aur ratings ke saath.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23f57224'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>D</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== Top app header ===== -->
+<header class="app-header">
+  <div class="header-row">
+    <div class="logo" id="brandLogo">Daily Deals PK</div>
+    <div class="header-icons">
+      <span class="header-badge" id="dealCountBadge" title="Aaj ki live deals">0 deals</span>
+    </div>
+  </div>
+  <div class="search-wrap">
+    <input type="search" id="searchInput" placeholder="Search deals, products..." aria-label="Search products">
+    <button id="searchBtn" type="button">Search</button>
+  </div>
+</header>
+
+<main id="mainContent">
+
+  <!-- ===== VIEW: HOME ===== -->
+  <section id="view-home" class="view active">
+
+    <!-- Flash Sale hero banner (auto-sliding) -->
+    <div class="hero" id="hero">
+      <div class="hero-slides" id="heroSlides"></div>
+      <div class="hero-badge" id="heroBadge"></div>
+      <div class="hero-dots" id="heroDots"></div>
+    </div>
+
+    <!-- Trust strip -->
+    <div class="trust-strip">
+      <span>🔒 Safe Payment</span><i></i>
+      <span>🚚 Fast Delivery</span><i></i>
+      <span>↩️ Free Return</span>
+    </div>
+
+    <!-- Channel tiles -->
+    <div class="channel-row" id="channelRow"></div>
+
+    <!-- Collect vouchers -->
+    <div class="voucher-card">
+      <div class="voucher-head">
+        <h2>Collect Vouchers &amp; Save More</h2>
+        <span class="more-link" data-goto="deals">More Vouchers ›</span>
+      </div>
+      <div class="voucher-body">
+        <div class="voucher-seg">
+          <strong id="voucherMaxOff">—</strong>
+          <small>Max discount today*</small>
+        </div>
+        <div class="voucher-seg">
+          <strong>Free Delivery</strong>
+          <small>on selected deals</small>
+        </div>
+        <button class="collect-btn" data-goto="deals" type="button">Collect All</button>
+      </div>
+      <p class="voucher-note">*Discounts are the live Daraz listing discounts shown on each product. Final price is confirmed on Daraz.</p>
+    </div>
+
+    <!-- Big sale banner -->
+    <div class="big-sale" data-goto="deals">
+      <div class="big-sale-text">
+        <div class="big-sale-title">BIG SALE</div>
+        <div class="big-sale-sub" id="bigSaleDates"></div>
+      </div>
+      <button class="shop-now-pill" type="button">Shop Now</button>
+    </div>
+
+    <!-- Flash Sale row -->
+    <div class="section-card">
+      <div class="section-head">
+        <h2 class="flash-title">Fla<span class="bolt">⚡</span>sh Sale</h2>
+        <div class="countdown" id="countdown" aria-label="Flash sale countdown">
+          <span id="cdH">00</span>:<span id="cdM">00</span>:<span id="cdS">00</span>
+        </div>
+        <span class="more-link" data-goto="deals">Shop More ›</span>
+      </div>
+      <div class="flash-row" id="flashRow"></div>
+    </div>
+
+    <!-- Daily Sasti Deals -->
+    <div class="section-card">
+      <div class="section-head">
+        <h2>Daily Sasti Deals</h2>
+        <span class="more-link" data-goto="deals">Shop Now ›</span>
+      </div>
+      <div class="sasti-row" id="sastiRow"></div>
+    </div>
+
+    <!-- Top Categories -->
+    <div class="section-card">
+      <div class="section-head"><h2>Top Categories</h2></div>
+      <div class="cat-grid" id="catGrid"></div>
+    </div>
+
+    <!-- Just For You -->
+    <div class="section-card">
+      <div class="section-head"><h2>Just For You</h2></div>
+      <div class="product-grid" id="justGrid"></div>
+      <button class="load-more" id="loadMoreBtn" type="button">LOAD MORE</button>
+    </div>
+
+    <!-- FAQ + disclosure -->
+    <div class="section-card info-card">
+      <h2>Common Questions</h2>
+      <details>
+        <summary>Product kahan se khareeda jata hai?</summary>
+        <p>Har product ke "Daraz par Kharido" button par click karne se aap Daraz ki asal listing par jate hain. Payment, delivery aur return sab Daraz handle karta hai.</p>
+      </details>
+      <details>
+        <summary>Yahan prices Daraz se mukhtalif kyun ho sakti hain?</summary>
+        <p>Prices roz check ki jati hain, lekin Daraz par sale khatam hone se price badal sakta hai. Final price hamesha Daraz ki listing wali hi hogi.</p>
+      </details>
+      <details>
+        <summary>Ye website Daraz ki official website hai?</summary>
+        <p>Nahi. Ye aik independent deals website hai jo Daraz ki achi deals ikatthi karke dikhati hai. Kharidari sirf Daraz par hoti hai.</p>
+      </details>
+      <h2>Affiliate Disclosure</h2>
+      <p class="disclosure">This website is an independent deals showcase and is not Daraz. Some links on this site are affiliate links: if you buy through them, the site owner may earn a small commission from Daraz at no extra cost to you. Prices, delivery and returns are handled entirely by Daraz and its sellers.</p>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-brand" id="footerBrand">Daily Deals PK</div>
+      <p>Roz ki best Daraz deals — price check karke, discount ke saath.</p>
+      <p class="footer-small">Not affiliated with Daraz. All purchases happen on Daraz.</p>
+    </footer>
+  </section>
+
+  <!-- ===== VIEW: CATEGORIES ===== -->
+  <section id="view-categories" class="view">
+    <div class="cat-layout">
+      <nav class="cat-rail" id="catRail"></nav>
+      <div class="cat-products">
+        <h2 id="catTitle">All Products</h2>
+        <div class="product-grid small" id="catProductGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VIEW: DEALS ===== -->
+  <section id="view-deals" class="view">
+    <div class="section-card">
+      <div class="section-head">
+        <h2 class="flash-title">Fla<span class="bolt">⚡</span>sh Sale — All Deals</h2>
+      </div>
+      <div class="sort-row">
+        <label>Sort:
+          <select id="sortSelect">
+            <option value="discount">Biggest Discount</option>
+            <option value="price_low">Price: Low to High</option>
+            <option value="price_high">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+            <option value="sold">Most Sold</option>
+          </select>
+        </label>
+      </div>
+      <div class="product-grid" id="dealsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ===== VIEW: MY LIST ===== -->
+  <section id="view-mylist" class="view">
+    <div class="section-card">
+      <div class="section-head"><h2>My List ❤️</h2></div>
+      <div class="product-grid" id="myListGrid"></div>
+      <p class="empty-note" id="myListEmpty">Abhi koi deal save nahi hai. Kisi product ke dil (❤) wale button se deal yahan save kar lein.</p>
+    </div>
+  </section>
+
+  <!-- ===== VIEW: ACCOUNT ===== -->
+  <section id="view-account" class="view">
+    <div class="section-card info-card">
+      <h2>Account</h2>
+      <p><strong id="accountBrand">Daily Deals PK</strong> — roz ki best Daraz deals.</p>
+      <p>Saved deals: <strong id="accountSavedCount">0</strong></p>
+      <p class="disclosure">Purchases, payments, delivery and returns are handled by Daraz. This site only shows deals and takes you to the Daraz listing.</p>
+      <h2>Admin</h2>
+      <p>Store owner? Open the <a href="admin.html">Super Admin page</a> to see which products are getting Buy clicks.</p>
+    </div>
+  </section>
+
+  <!-- ===== VIEW: PRODUCT DETAIL ===== -->
+  <section id="view-product" class="view">
+    <button class="back-btn" id="productBackBtn" type="button">‹ Back</button>
+    <div class="product-detail" id="productDetail"></div>
+    <div class="section-card">
+      <div class="section-head"><h2>You May Also Like</h2></div>
+      <div class="sasti-row" id="relatedRow"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Sticky buy bar (product view only) -->
+<div class="buy-bar" id="buyBar" hidden>
+  <button class="buy-now-btn" id="buyNowBtn" type="button">Buy Now</button>
+  <button class="daraz-btn" id="darazBtn" type="button">Daraz par Kharido</button>
+</div>
+
+<!-- ===== Bottom tab bar ===== -->
+<nav class="tab-bar">
+  <button class="tab active" data-tab="home" type="button"><span class="tab-icon">🏠</span>Home</button>
+  <button class="tab" data-tab="categories" type="button"><span class="tab-icon">▦</span>Categories</button>
+  <button class="tab tab-center" data-tab="deals" type="button"><span class="tab-icon">⚡</span>Deals</button>
+  <button class="tab" data-tab="mylist" type="button"><span class="tab-icon">❤</span>My List</button>
+  <button class="tab" data-tab="account" type="button"><span class="tab-icon">👤</span>Account</button>
+</nav>
+
+<script src="products.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
